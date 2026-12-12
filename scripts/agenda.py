@@ -9,6 +9,9 @@ Usage : python3 agenda.py fma.csv vacances.json sortie.json [AAAA-MM-JJ]
 import csv, datetime as dt, html, json, re, sys
 from zoneinfo import ZoneInfo
 
+# Certaines fiches DATAtourisme ont des descriptions de plus de 128 Ko
+csv.field_size_limit(sys.maxsize)
+
 PARIS = ZoneInfo("Europe/Paris")
 HORIZON = 120          # jours d'événements gardés
 MAX_PERIODS = 40
